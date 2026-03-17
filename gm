@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Morning</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #333;
+      background: white;
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+      z-index: 2;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    .sun {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0);
+      }
+      100% {
+        transform: translateY(-10vh) translateX(50px);
+      }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0);
+      }
+      100% {
+        transform: translateY(100vh) translateX(-50px);
+      }
+    }
+      100% {
+        transform: translateY(-10vh) translateX(50px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="message">Good Morning Yasu Don ☀️</h1>
+  <button onclick="nextMessage()">Next ➡️</button>
+
+  <script>
+    function nextMessage() {
+      document.getElementById("message").innerText = "Have a nice day 😊";
+    }
+
+    // create floating suns (rising)
+    function createSun() {
+      const sun = document.createElement("div");
+      sun.classList.add("sun");
+      sun.innerText = "☀️";
+      sun.style.left = Math.random() * 100 + "vw";
+      sun.style.animation = `float ${4 + Math.random() * 4}s linear`;
+      document.body.appendChild(sun);
+
+      setTimeout(() => {
+        sun.remove();
+      }, 8000);
+    }
+
+    // create falling suns
+    function createFallingSun() {
+      const sun = document.createElement("div");
+      sun.classList.add("sun");
+      sun.innerText = "☀️";
+      sun.style.left = Math.random() * 100 + "vw";
+      sun.style.animation = `fall ${4 + Math.random() * 4}s linear`;
+      document.body.appendChild(sun);
+
+      setTimeout(() => {
+        sun.remove();
+      }, 8000);
+    }
+
+    setInterval(createSun, 1000);
+    setInterval(createFallingSun, 1200);
+  </script>
+
+</body>
+</html>
